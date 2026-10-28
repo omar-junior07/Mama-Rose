@@ -1,0 +1,133 @@
+html { scroll-padding-top: 6rem; }
+        img { max-width: 100%; }
+        @media (max-width: 639px) {
+            .bakery-scroll { gap: 1rem; padding-right: 1.5rem; }
+            .bakery-card { width: min(82vw, 300px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        html { scroll-padding-top: 6rem; }
+        img { max-width: 100%; }
+        @media (max-width: 639px) { .bakery-scroll { gap: 1rem; padding-right: 1.5rem; } .bakery-card { width: min(82vw, 300px); } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #faf6f1; }
+        ::-webkit-scrollbar-thumb { background: #c4704b; border-radius: 4px; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-reveal {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s ease-out;
+        }
+        .scale-reveal.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .bakery-scroll {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 2rem 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: #c4704b transparent;
+        }
+        .bakery-scroll::-webkit-scrollbar { height: 6px; }
+        .bakery-scroll::-webkit-scrollbar-thumb { background: #c4704b; border-radius: 3px; }
+
+        .bakery-card {
+            scroll-snap-align: start;
+            flex-shrink: 0;
+            width: 300px;
+        }
+
+        .masonry-grid {
+            columns: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) { .masonry-grid { columns: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { columns: 3; } }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+        .float-anim-delay { animation: float 4s ease-in-out 2s infinite; }
+
+        #mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(196, 112, 75, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(196, 112, 75, 0); }
+        }
+        .pulse-cta {
+            animation: pulse-soft 2s infinite;
+        }
+
+        .grain::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Bakery badge colors */
+        .badge-hotoven { background-color: #d4a574; }
+        .badge-freshbite { background-color: #e67e22; }
+        .badge-a1 { background-color: #2d4a3e; }
+        .badge-maaregi { background-color: #8b4513; }
+        .badge-awo { background-color: #5d4037; }
+        .badge-salah { background-color: #c0392b; }
+        .badge-vitality { background-color: #27ae60; }
+        .badge-fc { background-color: #2980b9; }
